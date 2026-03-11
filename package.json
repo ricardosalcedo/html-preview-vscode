@@ -1,0 +1,36 @@
+{
+  "name": "html-preview",
+  "displayName": "HTML Preview",
+  "description": "Preview HTML files and open them in your browser",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Other"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onLanguage:html"],
+  "contributes": {
+    "commands": [
+      { "command": "htmlPreview.show", "title": "HTML Preview: Show Preview" },
+      { "command": "htmlPreview.openInBrowser", "title": "HTML Preview: Open in Browser" }
+    ],
+    "keybindings": [
+      { "command": "htmlPreview.show", "key": "ctrl+shift+v", "when": "editorLangId == html" },
+      { "command": "htmlPreview.openInBrowser", "key": "ctrl+shift+b", "when": "editorLangId == html" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "htmlPreview.show", "when": "editorLangId == html", "group": "navigation" },
+        { "command": "htmlPreview.openInBrowser", "when": "editorLangId == html", "group": "navigation" }
+      ],
+      "explorer/context": [
+        { "command": "htmlPreview.show", "when": "resourceExtname == .html", "group": "navigation" },
+        { "command": "htmlPreview.openInBrowser", "when": "resourceExtname == .html", "group": "navigation" }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@vscode/vsce": "2.15.0"
+  },
+  "overrides": {
+    "undici": "6.21.1"
+  }
+}
